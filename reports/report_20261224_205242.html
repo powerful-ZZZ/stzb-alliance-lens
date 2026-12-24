@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例同盟·风起陇西 · 同盟星图</title>
+<style>
+:root {
+  --sans: "Bahnschrift", "DIN Alternate", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --mono: "Bahnschrift", "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace;
+  --bg: #eef5fd;
+  --bg-2: #e3eefb;
+  --panel: #ffffff;
+  --panel-2: #f5f9ff;
+  --ink: #0a1c31;
+  --ink-soft: #30455b;
+  --muted: #6c8197;
+  --line: #d6e4f3;
+  --line-strong: #9ec2eb;
+  --blue: #0b63ff;
+  --blue-deep: #063f9f;
+  --cyan: #08b7e8;
+  --amber: #ffb01f;
+  --red: #d8493b;
+  --navy: #071f38;
+  --thead: #0b2a49;
+  --stripe: #f4f9ff;
+  --shadow: 0 3px 12px rgba(10, 55, 110, .07);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: auto; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+a { color: var(--blue-deep); }
+.wrap { width: min(1440px, calc(100% - 44px)); margin: 0 auto; }
+
+/* ------------------------------------------------------------------ hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  background: linear-gradient(118deg, #ffffff 0%, #eef7ff 54%, #dcecff 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -6%;
+  bottom: 0;
+  width: 50%;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(11, 99, 255, .11), rgba(8, 183, 232, .04));
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 4px;
+  background: var(--amber);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(280px, .76fr);
+  gap: 26px;
+  align-items: center;
+  padding: 38px 0 26px;
+}
+.hero-copy { min-width: 0; }
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blue-deep);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border: 1px solid var(--blue);
+  border-bottom: 4px solid var(--amber);
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+}
+.hero h1 {
+  margin: 16px 0 5px;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: clamp(38px, 5.4vw, 72px);
+  font-weight: 700;
+  letter-spacing: .015em;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.hero-subtitle {
+  margin: 0;
+  color: var(--blue-deep);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-meta span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: var(--cyan);
+  flex: 0 0 5px;
+}
+.hero-meta b { color: var(--ink-soft); font-weight: 600; }
+.hero-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 620px;
+  margin-top: 20px;
+}
+.hero-search .search-field { flex: 1; min-width: 0; background: rgba(255, 255, 255, .86); }
+.hero-search input { color: var(--ink); }
+.hero-art { display: flex; justify-content: center; align-items: center; min-width: 0; }
+.astrolabe { width: min(100%, 390px); height: auto; }
+.hero-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 0 18px;
+}
+.hero-stat {
+  min-width: 0;
+  padding: 11px 14px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  background: rgba(255, 255, 255, .8);
+}
+.hero-stat span {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.hero-stat strong {
+  display: block;
+  margin-top: 1px;
+  color: var(--navy);
+  font-family: var(--mono);
+  font-size: clamp(23px, 2.9vw, 34px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.hero-stat em { display: block; margin-top: 1px; color: var(--blue-deep); font-size: 10.5px; font-style: normal; }
+
+/* ---------------------------------------------------------------- topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 54px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  color: var(--navy);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.brand-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--blue);
+  border-bottom: 3px solid var(--amber);
+  background: var(--blue);
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1;
+}
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  padding: 17px 12px 15px;
+  white-space: nowrap;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tab-btn:hover { color: var(--blue-deep); background: var(--panel-2); }
+.tab-btn.is-active {
+  color: var(--navy);
+  border-bottom-color: var(--blue);
+  background: #eef6ff;
+  font-weight: 600;
+}
+.tab-count {
+  margin-left: 6px;
+  color: var(--blue-deep);
+  font-family: var(--mono);
+  font-size: 10px;
+  opacity: .8;
+}
+.actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  color: var(--blue-deep);
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.status-chip i {
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  display: inline-block;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+.btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+
+/* ------------------------------------------------------------------ main */
+main { padding: 24px 0 62px; }
+.tab-panel { margin-bottom: 22px; scroll-margin-top: 70px; }
+.panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 86px;
+  height: 4px;
+  background: var(--blue);
+  z-index: 1;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 24px 0;
+}
+.kicker {
+  color: var(--blue-deep);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.kicker::before { content: "// "; color: var(--cyan); }
+.panel-title {
+  margin: 4px 0 3px;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: clamp(25px, 2.8vw, 32px);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.panel-sub { margin: 0; color: var(--muted); font-size: 13px; }
+.panel-body { padding: 16px 24px 24px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.toolbar .search-field { flex: 0 1 430px; }
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--cyan);
+  background: var(--panel);
+}
+.search-field:focus-within { border-color: var(--blue); }
+.search-glyph { width: 16px; height: 16px; flex: 0 0 16px; color: var(--blue); }
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 13px;
+}
+.search-field input::placeholder { color: var(--muted); opacity: .85; }
+.search-summary, .table-count {
+  color: var(--blue-deep);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.team-chips { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+.team-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+}
+.team-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
+.team-chip.is-active { background: var(--blue); border-color: var(--blue); color: #ffffff; font-weight: 600; }
+.team-chip.is-active .chip-dot { background: #ffffff; }
+.team-chip.is-active .chip-num { color: #ffffff; }
+.chip-dot { width: 7px; height: 7px; border-radius: 0; background: var(--team, var(--blue)); flex: 0 0 7px; }
+.chip-num { color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.hint {
+  margin: 8px 0 0;
+  padding-left: 8px;
+  border-left: 2px solid var(--cyan);
+  color: var(--muted);
+  font-size: 12px;
+}
+.team-index { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.team-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-soft);
+  padding: 5px 9px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.team-jump:hover { border-color: var(--blue); color: var(--blue-deep); }
+
+/* ---------------------------------------------------------------- tables */
+.table-wrap {
+  max-height: 72vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  scrollbar-color: var(--line-strong) transparent;
+}
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  table-layout: fixed;
+}
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 9px 10px;
+  border-bottom: 2px solid var(--cyan);
+  background: var(--thead);
+  color: #d9ecff;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+  vertical-align: bottom;
+}
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.data-table tbody tr:nth-child(even) td { background: var(--stripe); }
+.data-table tbody tr:hover td { background: #eaf4ff; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.data-table td.num { color: var(--ink); }
+.data-table td.wrap-cell {
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+.member-table td { font-size: 12px; }
+.member-name { color: var(--navy); font-weight: 600; }
+.team-pill { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; color: var(--ink-soft); }
+.team-pill i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: var(--team, var(--blue));
+  display: inline-block;
+}
+.rank-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--blue-deep);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+}
+.rank-badge.rank-1 { background: var(--amber); border-color: var(--amber); color: #201400; }
+.rank-badge.rank-2 { background: #bfe9ff; border-color: #8fd9ff; color: #082d47; }
+.rank-badge.rank-3 { background: #b7cdf4; border-color: #8cace4; color: #092448; }
+.cell-rank { width: 72px; }
+.th-sortable { cursor: pointer; user-select: none; }
+.th-sortable:hover { color: #ffffff; }
+.sort-mark { display: inline-block; margin-left: 4px; width: 10px; color: #8ad7ff; font-size: 9px; vertical-align: 1px; }
+.th-sortable.is-sorted-asc .sort-mark::before { content: "▲"; }
+.th-sortable.is-sorted-desc .sort-mark::before { content: "▼"; }
+.th-sortable:not(.is-sorted-asc):not(.is-sorted-desc) .sort-mark::before { content: "↕"; opacity: .5; }
+.empty-row td { padding: 28px 16px !important; color: var(--muted); text-align: center; white-space: normal !important; }
+.empty-state {
+  margin: 12px 0 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--line-strong);
+  background: var(--panel-2);
+  color: var(--muted);
+  text-align: center;
+}
+.table-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+.table-tools .search-field { flex: 1 1 340px; max-width: 520px; }
+.panel-foot { margin: 10px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+
+/* ----------------------------------------------------------------- teams */
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.team-card {
+  scroll-margin-top: 78px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--team, var(--blue));
+  background: var(--panel);
+}
+.team-head { display: flex; align-items: center; gap: 10px; }
+.team-seal {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: var(--team, var(--blue));
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%);
+}
+.team-title { min-width: 0; flex: 1; }
+.team-title h3 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.team-metrics { color: var(--muted); font-family: var(--mono); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.team-metrics b { color: var(--ink-soft); font-weight: 700; }
+.team-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.mini-card {
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--team, var(--blue));
+  background: var(--panel-2);
+}
+.mini-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mini-top .rank-badge { min-width: 22px; height: 21px; padding: 0 5px; font-size: 9.5px; }
+.mini-name { overflow: hidden; text-overflow: ellipsis; color: var(--navy); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.mini-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; color: var(--muted); font-family: var(--mono); font-size: 10px; white-space: nowrap; }
+.mini-meta b { color: var(--ink-soft); font-weight: 600; }
+.mini-stats { display: flex; flex-wrap: wrap; gap: 3px 8px; margin-top: 3px; color: var(--muted); font-size: 10px; }
+
+/* -------------------------------------------------------------- overview */
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr); gap: 14px; }
+.overview-card { padding: 16px; border: 1px solid var(--line); background: var(--panel); }
+.overview-card h3 {
+  margin: 0 0 3px;
+  color: var(--blue-deep);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 700;
+}
+.overview-card h3::before { content: "// "; color: var(--cyan); font-family: var(--mono); font-size: 12px; }
+.overview-card .card-note { margin: 0 0 14px; color: var(--muted); font-size: 11px; }
+.overview-side { display: grid; gap: 14px; }
+.power-bars { display: flex; flex-direction: column; gap: 11px; }
+.bar-row { display: grid; gap: 5px; }
+.bar-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: 12px; }
+.bar-meta b { color: var(--navy); font-weight: 600; }
+.bar-meta span { color: var(--muted); font-family: var(--mono); font-size: 10.5px; white-space: nowrap; }
+.bar-track { height: 7px; overflow: hidden; background: #e8f1fb; }
+.bar-fill { height: 100%; min-width: 4px; background: var(--team, var(--blue)); }
+.top-list { display: flex; flex-direction: column; gap: 7px; }
+.top-item { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border: 1px solid var(--line); background: var(--panel-2); }
+.top-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  background: var(--team, var(--blue));
+  color: #ffffff;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  clip-path: polygon(0 0, 100% 0, 100% 74%, 74% 100%, 0 100%);
+}
+.top-meta { min-width: 0; flex: 1; }
+.top-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--navy); font-size: 12px; font-weight: 600; }
+.top-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-family: var(--mono); font-size: 10px; }
+.top-value { color: var(--blue-deep); font-family: var(--mono); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.overview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+.overview-foot b { color: var(--ink-soft); font-weight: 600; }
+
+/* ---------------------------------------------------------------- footer */
+.footer {
+  padding: 20px 0 30px;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px 20px; }
+.footer-brand { color: var(--blue-deep); font-weight: 700; letter-spacing: .1em; }
+.to-top {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--blue);
+  background: #ffffff;
+  color: var(--blue-deep);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+.to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.to-top:hover { background: var(--blue); color: #ffffff; }
+.no-js-note {
+  display: none;
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border: 1px solid #eec06a;
+  border-left: 4px solid var(--amber);
+  background: #fffaf0;
+  color: #5d4826;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.no-js-note strong { margin-right: 6px; color: #8a5a00; }
+.no-js .no-js-note { display: block; }
+.no-js .hero-search,
+.no-js .toolbar,
+.no-js .team-chips,
+.no-js .hint,
+.no-js .table-tools,
+.no-js .sort-mark,
+.no-js .to-top { display: none !important; }
+.no-js .th-sortable { cursor: default; }
+
+/* ------------------------------------------------------------ responsive */
+@media (max-width: 1060px) {
+  .hero-inner { grid-template-columns: minmax(0, 1fr) 270px; }
+  .overview-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .wrap { width: min(100% - 26px, 1440px); }
+  .hero-inner { grid-template-columns: 1fr; padding-top: 26px; }
+  .hero-art { order: -1; max-height: 230px; overflow: hidden; }
+  .astrolabe { width: min(62vw, 240px); }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topbar-inner { gap: 6px; }
+  .brand { display: none; }
+  .status-chip { display: none; }
+  .panel-head { padding: 18px 16px 0; }
+  .panel-body { padding: 14px 16px 20px; }
+  .toolbar .search-field { flex-basis: 100%; }
+  .table-wrap { max-height: 68vh; }
+  .team-members { grid-template-columns: 1fr; }
+  .hero-search { flex-wrap: wrap; }
+  .hero-search .search-field { flex-basis: 100%; }
+  .hero-search .btn { width: 100%; }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 35px; }
+  .hero-subtitle { font-size: 14px; }
+  .hero-meta { font-size: 10px; }
+  .panel-title { font-size: 25px; }
+  .tabs { margin-right: -5px; }
+  .tab-btn { padding: 16px 9px 14px; font-size: 12px; }
+  .hero-stat { padding: 10px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+/* ----------------------------------------------------------------- print */
+@page { size: A4 landscape; margin: 9mm 10mm; }
+@media print {
+  html, body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-doc { margin: 0; background: #eef5fd; color: var(--ink); font-size: 11px; }
+  .print-doc .wrap { width: 100%; max-width: none; }
+  .print-doc .hero {
+    min-height: 170mm;
+    break-after: page;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .print-doc .hero-inner {
+    padding: 8mm 6mm 4mm;
+    grid-template-columns: minmax(0, 1.24fr) minmax(260px, .76fr);
+  }
+  .print-doc .hero-art { order: initial; }
+  .print-doc .hero h1 { font-size: 52px; }
+  .print-doc .hero-art .astrolabe { width: 280px; }
+  .print-doc .hero-stats { padding-bottom: 0; }
+  .print-doc .hero-stat { padding: 11px 13px 12px; }
+  .print-doc .hero-stat strong { font-size: 26px; }
+  .print-doc .hero-search, .print-doc .only-screen,
+  .print-doc .topbar, .print-doc .toolbar, .print-doc .team-chips,
+  .print-doc .table-tools, .print-doc .to-top, .print-doc .no-js-note,
+  .print-doc .team-index { display: none !important; }
+  .print-doc main { padding: 0; }
+  .print-doc .tab-panel { margin: 0; }
+  .print-doc .report-section { break-before: page; page-break-before: always; }
+  .print-doc .report-section:first-of-type { break-before: auto; page-break-before: auto; }
+  .print-doc .panel { border: 0; background: transparent; box-shadow: none; clip-path: none; overflow: visible; }
+  .print-doc .panel::before { display: none; }
+  .print-doc .panel-head { padding: 0 0 9px; }
+  .print-doc .panel-title { font-size: 26px; }
+  .print-doc .panel-sub { font-size: 11px; }
+  .print-doc .panel-body { padding: 0; }
+  .print-doc .table-wrap { max-height: none; overflow: visible; border: 1px solid var(--line); }
+  .print-doc .data-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    font-size: 8.2pt;
+  }
+  .print-doc .data-table col { width: auto !important; }
+  .print-doc .data-table th { position: static; padding: 5px 6px; font-size: 7.8pt; white-space: normal; }
+  .print-doc .data-table td { padding: 4px 6px; white-space: normal; overflow: visible; text-overflow: clip; }
+  .print-doc .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .print-doc .team-card { padding: 11px; break-inside: avoid; page-break-inside: avoid; }
+  .print-doc .team-members { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+  .print-doc .mini-card { padding: 6px 7px; break-inside: avoid; page-break-inside: avoid; }
+  .print-doc .team-seal { width: 34px; height: 34px; flex-basis: 34px; font-size: 19px; }
+  .print-doc .team-title h3 { font-size: 16px; }
+  .print-doc .overview-grid { grid-template-columns: 1.1fr .8fr .8fr; gap: 9px; }
+  .print-doc .overview-side { display: contents; }
+  .print-doc .overview-card { padding: 10px; break-inside: avoid; page-break-inside: avoid; }
+  .print-doc .top-item { padding: 5px 6px; }
+  .print-doc .footer { border-top: 1px solid var(--line); margin-top: 16px; padding: 10px 0 0; background: transparent; }
+  .print-doc .empty-row, .print-doc .empty-state { display: none !important; }
+  .print-doc .sort-mark { display: none; }
+  .print-doc .rank-badge { min-width: 21px; height: 21px; font-size: 9px; }
+  .print-doc thead { display: table-header-group; }
+  .print-doc tr { break-inside: avoid; page-break-inside: avoid; }
+}
+
+</style>
+</head>
+<body class="report-screen">
+<header class="hero"><div class="wrap"><div class="hero-inner"><div class="hero-copy"><div class="hero-kicker"><span class="seal">盟</span><span>率土盟档 // ALLIANCE ATLAS</span></div><h1>示例同盟·风起陇西</h1><p class="hero-subtitle">同盟星图 · 成员与分团终端</p><div class="hero-meta"><span><b>赛季/区服</b> X9999 演示服</span><span><b>模板</b> 八阵图</span><span><b>角色</b> 示例主公</span><span><b>数据封存</b> 2026-12-24 20:52:40</span></div><form class="hero-search" id="quickSearchForm" role="search"><label class="search-field"><span class="search-glyph"><svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 21 21"/></svg></span><input id="quickSearch" type="search" autocomplete="off" placeholder="寻人：成员名 / 团名 / 坐标" aria-label="搜索成员"></label><button class="btn" type="submit">搜索</button></form></div><div class="hero-art"><svg class="astrolabe" viewBox="0 0 480 480" role="img" aria-label="分团星图"><defs><radialGradient id="atlas-core" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0b63ff" stop-opacity=".20"/><stop offset="55%" stop-color="#08b7e8" stop-opacity=".10"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="240" cy="240" r="220" fill="none" stroke="rgba(11,99,255,.20)"/><circle cx="240" cy="240" r="206" fill="none" stroke="rgba(11,99,255,.12)"/><g class="orbit"><circle cx="240" cy="240" r="186" fill="none" stroke="rgba(11,99,255,0.1)"/><circle cx="240" cy="240" r="154" fill="none" stroke="rgba(11,99,255,0.16)"/><circle cx="240" cy="240" r="122" fill="none" stroke="rgba(11,99,255,0.1)"/><line x1="430.00" y1="240.00" x2="444.00" y2="240.00" stroke="rgba(11,99,255,.30)"/><line x1="423.53" y1="289.18" x2="431.25" y2="291.25" stroke="rgba(11,99,255,.30)"/><line x1="404.54" y1="335.00" x2="411.47" y2="339.00" stroke="rgba(11,99,255,.30)"/><line x1="374.35" y1="374.35" x2="384.25" y2="384.25" stroke="rgba(11,99,255,.30)"/><line x1="335.00" y1="404.54" x2="339.00" y2="411.47" stroke="rgba(11,99,255,.30)"/><line x1="289.18" y1="423.53" x2="291.25" y2="431.25" stroke="rgba(11,99,255,.30)"/><line x1="240.00" y1="430.00" x2="240.00" y2="444.00" stroke="rgba(11,99,255,.30)"/><line x1="190.82" y1="423.53" x2="188.75" y2="431.25" stroke="rgba(11,99,255,.30)"/><line x1="145.00" y1="404.54" x2="141.00" y2="411.47" stroke="rgba(11,99,255,.30)"/><line x1="105.65" y1="374.35" x2="95.75" y2="384.25" stroke="rgba(11,99,255,.30)"/><line x1="75.46" y1="335.00" x2="68.53" y2="339.00" stroke="rgba(11,99,255,.30)"/><line x1="56.47" y1="289.18" x2="48.75" y2="291.25" stroke="rgba(11,99,255,.30)"/><line x1="50.00" y1="240.00" x2="36.00" y2="240.00" stroke="rgba(11,99,255,.30)"/><line x1="56.47" y1="190.82" x2="48.75" y2="188.75" stroke="rgba(11,99,255,.30)"/><line x1="75.46" y1="145.00" x2="68.53" y2="141.00" stroke="rgba(11,99,255,.30)"/><line x1="105.65" y1="105.65" x2="95.75" y2="95.75" stroke="rgba(11,99,255,.30)"/><line x1="145.00" y1="75.46" x2="141.00" y2="68.53" stroke="rgba(11,99,255,.30)"/><line x1="190.82" y1="56.47" x2="188.75" y2="48.75" stroke="rgba(11,99,255,.30)"/><line x1="240.00" y1="50.00" x2="240.00" y2="36.00" stroke="rgba(11,99,255,.30)"/><line x1="289.18" y1="56.47" x2="291.25" y2="48.75" stroke="rgba(11,99,255,.30)"/><line x1="335.00" y1="75.46" x2="339.00" y2="68.53" stroke="rgba(11,99,255,.30)"/><line x1="374.35" y1="105.65" x2="384.25" y2="95.75" stroke="rgba(11,99,255,.30)"/><line x1="404.54" y1="145.00" x2="411.47" y2="141.00" stroke="rgba(11,99,255,.30)"/><line x1="423.53" y1="190.82" x2="431.25" y2="188.75" stroke="rgba(11,99,255,.30)"/><line x1="240" y1="240" x2="423.53" y2="289.18" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="374.35" y2="374.35" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="289.18" y2="423.53" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="190.82" y2="423.53" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="105.65" y2="374.35" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="56.47" y2="289.18" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="56.47" y2="190.82" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="105.65" y2="105.65" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="190.82" y2="56.47" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="289.18" y2="56.47" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="374.35" y2="105.65" stroke="rgba(11,99,255,.075)"/><line x1="240" y1="240" x2="423.53" y2="190.82" stroke="rgba(11,99,255,.075)"/></g><circle cx="240" cy="240" r="104" fill="url(#atlas-core)"/><circle cx="240" cy="240" r="98" fill="none" stroke="rgba(11,99,255,.42)"/><circle cx="240" cy="240" r="90" fill="none" stroke="rgba(11,99,255,.16)"/><text x="240" y="241" text-anchor="middle" dominant-baseline="middle" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="58" font-weight="700" fill="#063f9f">盟</text><text x="240" y="284" text-anchor="middle" font-family="Georgia, serif" font-size="10" letter-spacing="4" fill="rgba(7,31,56,.55)">ATLAS</text><line x1="240" y1="240" x2="240.00" y2="62.00" stroke="rgba(8,183,232,.22)"/><g class="node"><title>地载</title><circle cx="240.00" cy="62.00" r="12.00" fill="#0b63ff" fill-opacity=".96" stroke="#ffffff" stroke-width="3"/><circle cx="240.00" cy="62.00" r="17.00" fill="none" stroke="rgba(11,99,255,.28)"/><text x="240.00" y="46.00" text-anchor="middle" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="13" fill="rgba(7,31,56,.82)">地载</text></g><line x1="240" y1="240" x2="409.29" y2="184.99" stroke="rgba(8,183,232,.22)"/><g class="node"><title>云垂</title><circle cx="409.29" cy="184.99" r="11.96" fill="#00a7d6" fill-opacity=".96" stroke="#ffffff" stroke-width="3"/><circle cx="409.29" cy="184.99" r="16.96" fill="none" stroke="rgba(11,99,255,.28)"/><text x="424.29" y="188.99" text-anchor="start" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="13" fill="rgba(7,31,56,.82)">云垂</text></g><line x1="240" y1="240" x2="344.63" y2="384.01" stroke="rgba(8,183,232,.22)"/><g class="node"><title>虎翼</title><circle cx="344.63" cy="384.01" r="11.80" fill="#2e7fe8" fill-opacity=".96" stroke="#ffffff" stroke-width="3"/><circle cx="344.63" cy="384.01" r="16.80" fill="none" stroke="rgba(11,99,255,.28)"/><text x="359.63" y="408.01" text-anchor="start" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="13" fill="rgba(7,31,56,.82)">虎翼</text></g><line x1="240" y1="240" x2="135.37" y2="384.01" stroke="rgba(8,183,232,.22)"/><g class="node"><title>天行</title><circle cx="135.37" cy="384.01" r="11.45" fill="#00b8a0" fill-opacity=".96" stroke="#ffffff" stroke-width="3"/><circle cx="135.37" cy="384.01" r="16.45" fill="none" stroke="rgba(11,99,255,.28)"/><text x="120.37" y="408.01" text-anchor="end" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="13" fill="rgba(7,31,56,.82)">天行</text></g><line x1="240" y1="240" x2="70.71" y2="184.99" stroke="rgba(8,183,232,.22)"/><g class="node"><title>未分团</title><circle cx="70.71" cy="184.99" r="9.11" fill="#5b8def" fill-opacity=".96" stroke="#ffffff" stroke-width="3"/><circle cx="70.71" cy="184.99" r="14.11" fill="none" stroke="rgba(11,99,255,.28)"/><text x="55.71" y="188.99" text-anchor="end" font-family="Bahnschrift, Microsoft YaHei, sans-serif" font-size="13" fill="rgba(7,31,56,.82)">未分团</text></g></svg></div></div></div><div class="wrap"><div class="hero-stats"><div class="hero-stat"><span>群英</span><strong>48</strong><em>在册成员</em></div><div class="hero-stat"><span>分团</span><strong>5</strong><em>含未分团</em></div><div class="hero-stat"><span>总势力</span><strong>194,900</strong><em>八阵图</em></div><div class="hero-stat"><span>本周武勋</span><strong>9,600</strong><em>本周累计</em></div></div></div></header>
+<nav class="topbar" aria-label="报告导航"><div class="wrap topbar-inner"><div class="brand"><span class="brand-seal">盟</span><span>同盟星图</span></div><div class="tabs" aria-label="卷目"><a class="tab-btn" href="#panel-overview" data-tab="overview">总览</a><a class="tab-btn" href="#panel-members" data-tab="members">成员名册<span class="tab-count">48</span></a><a class="tab-btn" href="#panel-teams" data-tab="teams">分团列表<span class="tab-count">5</span></a><a class="tab-btn" href="#panel-sheet-1" data-tab="sheet-1">团队汇总<span class="tab-count">5</span></a></div><div class="actions"><span class="status-chip"><i></i>PAGES // ONLINE</span></div></div></nav>
+<div class="wrap"></div>
+<main class="wrap"><section class="tab-panel" id="panel-overview" data-panel="overview"><div class="panel"><div class="panel-head"><div><div class="kicker">OVERVIEW · 同盟总览</div><h2 class="panel-title">一卷看懂本盟</h2><p class="panel-sub">成员、分团与当代战力的一页式快照</p></div></div><div class="panel-body"><div class="overview-grid"><article class="overview-card"><h3>军团势力</h3><p class="card-note">按分团总势力值排序，条形长度为相对值</p><div class="power-bars"><div class="bar-row"><div class="bar-meta"><b><span class="chip-dot" style="--team:#0b63ff; display:inline-block; margin-right:6px"></span>地载</b><span>45,712 势力</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;--team:#0b63ff"></div></div></div><div class="bar-row"><div class="bar-meta"><b><span class="chip-dot" style="--team:#00a7d6; display:inline-block; margin-right:6px"></span>云垂</b><span>45,380 势力</span></div><div class="bar-track"><div class="bar-fill" style="width:99%;--team:#00a7d6"></div></div></div><div class="bar-row"><div class="bar-meta"><b><span class="chip-dot" style="--team:#2e7fe8; display:inline-block; margin-right:6px"></span>虎翼</b><span>43,884 势力</span></div><div class="bar-track"><div class="bar-fill" style="width:96%;--team:#2e7fe8"></div></div></div><div class="bar-row"><div class="bar-meta"><b><span class="chip-dot" style="--team:#00b8a0; display:inline-block; margin-right:6px"></span>天行</b><span>40,668 势力</span></div><div class="bar-track"><div class="bar-fill" style="width:89%;--team:#00b8a0"></div></div></div><div class="bar-row"><div class="bar-meta"><b><span class="chip-dot" style="--team:#5b8def; display:inline-block; margin-right:6px"></span>未分团</b><span>19,256 势力</span></div><div class="bar-track"><div class="bar-fill" style="width:42%;--team:#5b8def"></div></div></div></div></article><div class="overview-side"><article class="overview-card"><h3>势力之巅</h3><p class="card-note">当前成员势力值前五</p><div class="top-list"><div class="top-item"><span class="top-avatar" style="--team:#00a7d6">云</span><span class="top-meta"><span class="top-name">云垂丨赵文若</span><span class="top-sub">云垂</span></span><span class="top-value">6,266</span></div><div class="top-item"><span class="top-avatar" style="--team:#0b63ff">地</span><span class="top-meta"><span class="top-name">地载丨张公瑾</span><span class="top-sub">地载</span></span><span class="top-value">6,092</span></div><div class="top-item"><span class="top-avatar" style="--team:#0b63ff">地</span><span class="top-meta"><span class="top-name">地载丨陈孟德</span><span class="top-sub">地载</span></span><span class="top-value">5,996</span></div><div class="top-item"><span class="top-avatar" style="--team:#00a7d6">云</span><span class="top-meta"><span class="top-name">云垂丨王孟起</span><span class="top-sub">云垂</span></span><span class="top-value">5,954</span></div><div class="top-item"><span class="top-avatar" style="--team:#00b8a0">天</span><span class="top-meta"><span class="top-name">天行丨刘元直</span><span class="top-sub">天行</span></span><span class="top-value">5,886</span></div></div></article><article class="overview-card"><h3>当日锋芒</h3><p class="card-note">按当日新增武勋排名前五</p><div class="top-list"><div class="top-item"><span class="top-avatar" style="--team:#00b8a0">示</span><span class="top-meta"><span class="top-name">示例主公</span><span class="top-sub">天行</span></span><span class="top-value">#1</span></div><div class="top-item"><span class="top-avatar" style="--team:#00a7d6">云</span><span class="top-meta"><span class="top-name">云垂丨赵文若</span><span class="top-sub">云垂</span></span><span class="top-value">#2</span></div><div class="top-item"><span class="top-avatar" style="--team:#0b63ff">地</span><span class="top-meta"><span class="top-name">地载丨张公瑾</span><span class="top-sub">地载</span></span><span class="top-value">#3</span></div><div class="top-item"><span class="top-avatar" style="--team:#0b63ff">地</span><span class="top-meta"><span class="top-name">地载丨陈孟德</span><span class="top-sub">地载</span></span><span class="top-value">#4</span></div><div class="top-item"><span class="top-avatar" style="--team:#00a7d6">云</span><span class="top-meta"><span class="top-name">云垂丨王孟起</span><span class="top-sub">云垂</span></span><span class="top-value">#5</span></div></div></article></div></div><div class="overview-foot"><span><b>数据范围</b> 成员与分团</span><span><b>成员</b> 48 人</span><span><b>分团</b> 5 个</span><span><b>导出时间</b> 2026-12-24 20:52:40</span></div></div></div></section><section class="tab-panel" id="panel-members" data-panel="members"><div class="panel"><div class="panel-head"><div><div class="kicker">ROSTER · 群英谱</div><h2 class="panel-title">成员名册</h2><p class="panel-sub">搜索成员、按团筛选，查看这卷战册里的每一个人</p></div></div><div class="panel-body"><div class="toolbar"><label class="search-field"><span class="search-glyph"><svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 21 21"/></svg></span><input id="memberSearch" type="search" autocomplete="off" placeholder="搜索成员名 / 团名 / 坐标" aria-label="搜索成员"></label><span class="search-summary" id="memberCount">共 48 人</span></div><div class="team-chips" aria-label="按团筛选"><button class="team-chip is-active" type="button" data-team="ALL">全部 <span class="chip-num">48</span></button><button class="team-chip" type="button" data-team="地载" style="--team:#0b63ff"><span class="chip-dot"></span>地载 <span class="chip-num">10</span></button><button class="team-chip" type="button" data-team="云垂" style="--team:#00a7d6"><span class="chip-dot"></span>云垂 <span class="chip-num">10</span></button><button class="team-chip" type="button" data-team="虎翼" style="--team:#2e7fe8"><span class="chip-dot"></span>虎翼 <span class="chip-num">10</span></button><button class="team-chip" type="button" data-team="天行" style="--team:#00b8a0"><span class="chip-dot"></span>天行 <span class="chip-num">10</span></button><button class="team-chip" type="button" data-team="未分团" style="--team:#5b8def"><span class="chip-dot"></span>未分团 <span class="chip-num">8</span></button></div><p class="hint">点击表头可排序；搜索范围含成员名、团名、坐标和数值字段。</p><div class="table-wrap"><table class="data-table member-table" id="memberTable" style="min-width:2002px"><colgroup><col style="width:150px"><col style="width:132px"><col style="width:108px"><col style="width:86px"><col style="width:116px"><col style="width:86px"><col style="width:86px"><col style="width:86px"><col style="width:164px"><col style="width:164px"><col style="width:164px"><col style="width:164px"><col style="width:88px"><col style="width:102px"><col style="width:102px"><col style="width:102px"><col style="width:102px"></colgroup><thead><tr><th class="th-sortable num cell-rank" scope="col" data-col="0" data-type="num" aria-sort="none">排名(按当日新增武勋)<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable" scope="col" data-col="1" data-type="text" aria-sort="none">成员名<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable" scope="col" data-col="2" data-type="text" aria-sort="none">所属团<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="3" data-type="num" aria-sort="none">势力值<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable" scope="col" data-col="4" data-type="text" aria-sort="none">坐标<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="5" data-type="num" aria-sort="none">本周贡献<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="6" data-type="num" aria-sort="none">总贡献<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="7" data-type="num" aria-sort="none">翻地<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="8" data-type="num" aria-sort="none">2026-12-21 20:52:40 当日武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="9" data-type="num" aria-sort="none">2026-12-22 20:52:40 当日武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="10" data-type="num" aria-sort="none">2026-12-23 20:52:40 当日武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="11" data-type="num" aria-sort="none">2026-12-24 20:52:40 当日武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="12" data-type="num" aria-sort="none">较昨日<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="13" data-type="num" aria-sort="none">本周累计武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="14" data-type="num" aria-sort="none">总武勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="15" data-type="num" aria-sort="none">本周累计功勋<span class="sort-mark" aria-hidden="true"></span></th><th class="th-sortable num" scope="col" data-col="16" data-type="num" aria-sort="none">总功勋<span class="sort-mark" aria-hidden="true"></span></th></tr></thead><tbody><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge rank-1">1</span></td><td class=""><span class="member-name">示例主公</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">478</td><td class="">(600,900)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9600</td><td class="num">44556</td><td class="num">44556</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge rank-2">2</span></td><td class=""><span class="member-name">云垂丨赵文若</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">6266</td><td class="">(606,904)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">12532</td><td class="num">12532</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge rank-3">3</span></td><td class=""><span class="member-name">地载丨张公瑾</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">6092</td><td class="">(603,902)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">12184</td><td class="num">12184</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">4</span></td><td class=""><span class="member-name">地载丨陈孟德</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">5996</td><td class="">(615,910)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11992</td><td class="num">11992</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">5</span></td><td class=""><span class="member-name">云垂丨王孟起</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">5954</td><td class="">(618,912)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11908</td><td class="num">11908</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">6</span></td><td class=""><span class="member-name">天行丨刘元直</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">5886</td><td class="">(612,908)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11772</td><td class="num">11772</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">7</span></td><td class=""><span class="member-name">虎翼丨赵公瑾</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">5844</td><td class="">(609,906)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11688</td><td class="num">11688</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">8</span></td><td class=""><span class="member-name">虎翼丨杨仲达</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">5640</td><td class="">(621,914)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11280</td><td class="num">11280</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">9</span></td><td class=""><span class="member-name">地载丨刘元让</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">5516</td><td class="">(627,918)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11032</td><td class="num">11032</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">10</span></td><td class=""><span class="member-name">天行丨周公台</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">5506</td><td class="">(624,916)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">11012</td><td class="num">11012</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">11</span></td><td class=""><span class="member-name">云垂丨郭幼平</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">5298</td><td class="">(630,920)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">10596</td><td class="num">10596</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">12</span></td><td class=""><span class="member-name">虎翼丨刘公绩</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">5280</td><td class="">(633,922)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">10560</td><td class="num">10560</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">13</span></td><td class=""><span class="member-name">天行丨周妙才</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">5094</td><td class="">(636,924)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">10188</td><td class="num">10188</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">14</span></td><td class=""><span class="member-name">云垂丨吴孔明</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">4986</td><td class="">(642,928)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9972</td><td class="num">9972</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">15</span></td><td class=""><span class="member-name">虎翼丨张子孝</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">4976</td><td class="">(645,930)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9952</td><td class="num">9952</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">16</span></td><td class=""><span class="member-name">地载丨朱孟起</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">4972</td><td class="">(639,926)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9944</td><td class="num">9944</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">17</span></td><td class=""><span class="member-name">天行丨周子孝</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">4718</td><td class="">(648,932)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9436</td><td class="num">9436</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">18</span></td><td class=""><span class="member-name">云垂丨郭子孝</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">4698</td><td class="">(654,936)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9396</td><td class="num">9396</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">19</span></td><td class=""><span class="member-name">地载丨杨义封</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">4676</td><td class="">(651,934)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">9352</td><td class="num">9352</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">20</span></td><td class=""><span class="member-name">天行丨黄伯言</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">4498</td><td class="">(660,940)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8996</td><td class="num">8996</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">21</span></td><td class=""><span class="member-name">虎翼丨胡元直</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">4408</td><td class="">(657,938)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8816</td><td class="num">8816</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">22</span></td><td class=""><span class="member-name">虎翼丨刘子龙</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">4368</td><td class="">(669,946)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8736</td><td class="num">8736</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">23</span></td><td class=""><span class="member-name">云垂丨吴孟起</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">4346</td><td class="">(666,944)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8692</td><td class="num">8692</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">24</span></td><td class=""><span class="member-name">地载丨胡奉孝</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">4332</td><td class="">(663,942)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8664</td><td class="num">8664</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">25</span></td><td class=""><span class="member-name">天行丨朱孔明</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">4294</td><td class="">(672,948)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8588</td><td class="num">8588</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">26</span></td><td class=""><span class="member-name">云垂丨陈仲谋</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">4158</td><td class="">(678,952)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8316</td><td class="num">8316</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">27</span></td><td class=""><span class="member-name">地载丨马元让</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">4144</td><td class="">(675,950)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">8288</td><td class="num">8288</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">28</span></td><td class=""><span class="member-name">天行丨马公绩</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">3862</td><td class="">(684,956)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7724</td><td class="num">7724</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">29</span></td><td class=""><span class="member-name">虎翼丨张元直</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">3768</td><td class="">(681,954)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7536</td><td class="num">7536</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">30</span></td><td class=""><span class="member-name">地载丨赵子龙</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">3684</td><td class="">(687,958)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7368</td><td class="num">7368</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">31</span></td><td class=""><span class="member-name">虎翼丨胡伯言</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">3668</td><td class="">(693,962)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7336</td><td class="num">7336</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">32</span></td><td class=""><span class="member-name">云垂丨胡玄德</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">3538</td><td class="">(690,960)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">7076</td><td class="num">7076</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">33</span></td><td class=""><span class="member-name">天行丨徐文远</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">3450</td><td class="">(696,964)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6900</td><td class="num">6900</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">34</span></td><td class=""><span class="member-name">云垂丨杨妙才</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">3394</td><td class="">(702,968)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6788</td><td class="num">6788</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">35</span></td><td class=""><span class="member-name">地载丨孙元让</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">3156</td><td class="">(711,974)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6312</td><td class="num">6312</td></tr><tr data-member="1" data-team="地载"><td class="cell-rank"><span class="rank-badge ">36</span></td><td class=""><span class="member-name">地载丨周云长</span></td><td class=""><span class="team-pill" style="--team:#0b63ff"><i></i>地载</span></td><td class="num">3144</td><td class="">(699,966)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">6288</td><td class="num">6288</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">37</span></td><td class=""><span class="member-name">虎翼丨徐文远</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">2984</td><td class="">(705,970)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5968</td><td class="num">5968</td></tr><tr data-member="1" data-team="虎翼"><td class="cell-rank"><span class="rank-badge ">38</span></td><td class=""><span class="member-name">虎翼丨孙元直</span></td><td class=""><span class="team-pill" style="--team:#2e7fe8"><i></i>虎翼</span></td><td class="num">2948</td><td class="">(717,978)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5896</td><td class="num">5896</td></tr><tr data-member="1" data-team="天行"><td class="cell-rank"><span class="rank-badge ">39</span></td><td class=""><span class="member-name">天行丨黄子龙</span></td><td class=""><span class="team-pill" style="--team:#00b8a0"><i></i>天行</span></td><td class="num">2882</td><td class="">(708,972)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5764</td><td class="num">5764</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">40</span></td><td class=""><span class="member-name">王元直</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2822</td><td class="">(720,980)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5644</td><td class="num">5644</td></tr><tr data-member="1" data-team="云垂"><td class="cell-rank"><span class="rank-badge ">41</span></td><td class=""><span class="member-name">云垂丨李妙才</span></td><td class=""><span class="team-pill" style="--team:#00a7d6"><i></i>云垂</span></td><td class="num">2742</td><td class="">(714,976)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5484</td><td class="num">5484</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">42</span></td><td class=""><span class="member-name">张奉孝</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2598</td><td class="">(726,984)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5196</td><td class="num">5196</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">43</span></td><td class=""><span class="member-name">陈云长</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2536</td><td class="">(723,982)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5072</td><td class="num">5072</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">44</span></td><td class=""><span class="member-name">王子敬</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2512</td><td class="">(729,986)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">5024</td><td class="num">5024</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">45</span></td><td class=""><span class="member-name">张孟德</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2372</td><td class="">(735,990)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4744</td><td class="num">4744</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">46</span></td><td class=""><span class="member-name">孙翼德</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2198</td><td class="">(738,992)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4396</td><td class="num">4396</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">47</span></td><td class=""><span class="member-name">刘公台</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2190</td><td class="">(732,988)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4380</td><td class="num">4380</td></tr><tr data-member="1" data-team="未分团"><td class="cell-rank"><span class="rank-badge ">48</span></td><td class=""><span class="member-name">周子龙</span></td><td class=""><span class="team-pill" style="--team:#5b8def"><i></i>未分团</span></td><td class="num">2028</td><td class="">(741,994)</td><td class="num">3000</td><td class="num">60000</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">4056</td><td class="num">4056</td></tr><tr class="empty-row" id="memberEmpty" hidden><td colspan="17">没有找到匹配成员，换个关键词或查看全部成员。</td></tr></tbody></table></div><p class="panel-foot">表格列与 Excel 导出口径一致；成员名、团名、坐标可直接搜索。</p></div></div></section><section class="tab-panel" id="panel-teams" data-panel="teams"><div class="panel"><div class="panel-head"><div><div class="kicker">TEAMS · 分团列表</div><h2 class="panel-title">分团列表</h2><p class="panel-sub">按团查看全部成员；每个团一张星宿卡，支持搜索</p></div></div><div class="panel-body"><div class="toolbar"><label class="search-field"><span class="search-glyph"><svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 21 21"/></svg></span><input id="teamSearch" type="search" autocomplete="off" placeholder="搜索成员 / 坐标 / 团名" aria-label="搜索分团成员"></label><span class="search-summary" id="teamCount">共 48 人</span></div><nav class="team-index" aria-label="分团跳转"><a class="team-jump" href="#team-1" style="--team:#0b63ff"><span class="chip-dot"></span>地载 <span class="chip-num">10</span></a><a class="team-jump" href="#team-2" style="--team:#00a7d6"><span class="chip-dot"></span>云垂 <span class="chip-num">10</span></a><a class="team-jump" href="#team-3" style="--team:#2e7fe8"><span class="chip-dot"></span>虎翼 <span class="chip-num">10</span></a><a class="team-jump" href="#team-4" style="--team:#00b8a0"><span class="chip-dot"></span>天行 <span class="chip-num">10</span></a><a class="team-jump" href="#team-5" style="--team:#5b8def"><span class="chip-dot"></span>未分团 <span class="chip-num">8</span></a></nav><div class="team-grid"><article class="team-card" id="team-1" style="--team:#0b63ff"><div class="team-head"><span class="team-seal">地</span><div class="team-title"><h3>地载</h3><div class="team-metrics"><b>10</b> 人 · 总势力 <b>45,712</b> · 平均 <b>4,571</b> · 武勋 <b>0</b></div></div></div><div class="team-members"><article class="mini-card" data-search="地载丨张公瑾 地载 (603,902)"><div class="mini-top"><span class="rank-badge rank-3">3</span><span class="mini-name" title="地载丨张公瑾">地载丨张公瑾</span></div><div class="mini-meta"><span>势力 <b>6,092</b></span><span>坐标 <b>(603,902)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨陈孟德 地载 (615,910)"><div class="mini-top"><span class="rank-badge ">4</span><span class="mini-name" title="地载丨陈孟德">地载丨陈孟德</span></div><div class="mini-meta"><span>势力 <b>5,996</b></span><span>坐标 <b>(615,910)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨刘元让 地载 (627,918)"><div class="mini-top"><span class="rank-badge ">9</span><span class="mini-name" title="地载丨刘元让">地载丨刘元让</span></div><div class="mini-meta"><span>势力 <b>5,516</b></span><span>坐标 <b>(627,918)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨朱孟起 地载 (639,926)"><div class="mini-top"><span class="rank-badge ">16</span><span class="mini-name" title="地载丨朱孟起">地载丨朱孟起</span></div><div class="mini-meta"><span>势力 <b>4,972</b></span><span>坐标 <b>(639,926)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨杨义封 地载 (651,934)"><div class="mini-top"><span class="rank-badge ">19</span><span class="mini-name" title="地载丨杨义封">地载丨杨义封</span></div><div class="mini-meta"><span>势力 <b>4,676</b></span><span>坐标 <b>(651,934)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨胡奉孝 地载 (663,942)"><div class="mini-top"><span class="rank-badge ">24</span><span class="mini-name" title="地载丨胡奉孝">地载丨胡奉孝</span></div><div class="mini-meta"><span>势力 <b>4,332</b></span><span>坐标 <b>(663,942)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨马元让 地载 (675,950)"><div class="mini-top"><span class="rank-badge ">27</span><span class="mini-name" title="地载丨马元让">地载丨马元让</span></div><div class="mini-meta"><span>势力 <b>4,144</b></span><span>坐标 <b>(675,950)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨赵子龙 地载 (687,958)"><div class="mini-top"><span class="rank-badge ">30</span><span class="mini-name" title="地载丨赵子龙">地载丨赵子龙</span></div><div class="mini-meta"><span>势力 <b>3,684</b></span><span>坐标 <b>(687,958)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨孙元让 地载 (711,974)"><div class="mini-top"><span class="rank-badge ">35</span><span class="mini-name" title="地载丨孙元让">地载丨孙元让</span></div><div class="mini-meta"><span>势力 <b>3,156</b></span><span>坐标 <b>(711,974)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="地载丨周云长 地载 (699,966)"><div class="mini-top"><span class="rank-badge ">36</span><span class="mini-name" title="地载丨周云长">地载丨周云长</span></div><div class="mini-meta"><span>势力 <b>3,144</b></span><span>坐标 <b>(699,966)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article></div></article><article class="team-card" id="team-2" style="--team:#00a7d6"><div class="team-head"><span class="team-seal">云</span><div class="team-title"><h3>云垂</h3><div class="team-metrics"><b>10</b> 人 · 总势力 <b>45,380</b> · 平均 <b>4,538</b> · 武勋 <b>0</b></div></div></div><div class="team-members"><article class="mini-card" data-search="云垂丨赵文若 云垂 (606,904)"><div class="mini-top"><span class="rank-badge rank-2">2</span><span class="mini-name" title="云垂丨赵文若">云垂丨赵文若</span></div><div class="mini-meta"><span>势力 <b>6,266</b></span><span>坐标 <b>(606,904)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨王孟起 云垂 (618,912)"><div class="mini-top"><span class="rank-badge ">5</span><span class="mini-name" title="云垂丨王孟起">云垂丨王孟起</span></div><div class="mini-meta"><span>势力 <b>5,954</b></span><span>坐标 <b>(618,912)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨郭幼平 云垂 (630,920)"><div class="mini-top"><span class="rank-badge ">11</span><span class="mini-name" title="云垂丨郭幼平">云垂丨郭幼平</span></div><div class="mini-meta"><span>势力 <b>5,298</b></span><span>坐标 <b>(630,920)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨吴孔明 云垂 (642,928)"><div class="mini-top"><span class="rank-badge ">14</span><span class="mini-name" title="云垂丨吴孔明">云垂丨吴孔明</span></div><div class="mini-meta"><span>势力 <b>4,986</b></span><span>坐标 <b>(642,928)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨郭子孝 云垂 (654,936)"><div class="mini-top"><span class="rank-badge ">18</span><span class="mini-name" title="云垂丨郭子孝">云垂丨郭子孝</span></div><div class="mini-meta"><span>势力 <b>4,698</b></span><span>坐标 <b>(654,936)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨吴孟起 云垂 (666,944)"><div class="mini-top"><span class="rank-badge ">23</span><span class="mini-name" title="云垂丨吴孟起">云垂丨吴孟起</span></div><div class="mini-meta"><span>势力 <b>4,346</b></span><span>坐标 <b>(666,944)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨陈仲谋 云垂 (678,952)"><div class="mini-top"><span class="rank-badge ">26</span><span class="mini-name" title="云垂丨陈仲谋">云垂丨陈仲谋</span></div><div class="mini-meta"><span>势力 <b>4,158</b></span><span>坐标 <b>(678,952)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨胡玄德 云垂 (690,960)"><div class="mini-top"><span class="rank-badge ">32</span><span class="mini-name" title="云垂丨胡玄德">云垂丨胡玄德</span></div><div class="mini-meta"><span>势力 <b>3,538</b></span><span>坐标 <b>(690,960)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨杨妙才 云垂 (702,968)"><div class="mini-top"><span class="rank-badge ">34</span><span class="mini-name" title="云垂丨杨妙才">云垂丨杨妙才</span></div><div class="mini-meta"><span>势力 <b>3,394</b></span><span>坐标 <b>(702,968)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="云垂丨李妙才 云垂 (714,976)"><div class="mini-top"><span class="rank-badge ">41</span><span class="mini-name" title="云垂丨李妙才">云垂丨李妙才</span></div><div class="mini-meta"><span>势力 <b>2,742</b></span><span>坐标 <b>(714,976)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article></div></article><article class="team-card" id="team-3" style="--team:#2e7fe8"><div class="team-head"><span class="team-seal">虎</span><div class="team-title"><h3>虎翼</h3><div class="team-metrics"><b>10</b> 人 · 总势力 <b>43,884</b> · 平均 <b>4,388</b> · 武勋 <b>0</b></div></div></div><div class="team-members"><article class="mini-card" data-search="虎翼丨赵公瑾 虎翼 (609,906)"><div class="mini-top"><span class="rank-badge ">7</span><span class="mini-name" title="虎翼丨赵公瑾">虎翼丨赵公瑾</span></div><div class="mini-meta"><span>势力 <b>5,844</b></span><span>坐标 <b>(609,906)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨杨仲达 虎翼 (621,914)"><div class="mini-top"><span class="rank-badge ">8</span><span class="mini-name" title="虎翼丨杨仲达">虎翼丨杨仲达</span></div><div class="mini-meta"><span>势力 <b>5,640</b></span><span>坐标 <b>(621,914)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨刘公绩 虎翼 (633,922)"><div class="mini-top"><span class="rank-badge ">12</span><span class="mini-name" title="虎翼丨刘公绩">虎翼丨刘公绩</span></div><div class="mini-meta"><span>势力 <b>5,280</b></span><span>坐标 <b>(633,922)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨张子孝 虎翼 (645,930)"><div class="mini-top"><span class="rank-badge ">15</span><span class="mini-name" title="虎翼丨张子孝">虎翼丨张子孝</span></div><div class="mini-meta"><span>势力 <b>4,976</b></span><span>坐标 <b>(645,930)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨胡元直 虎翼 (657,938)"><div class="mini-top"><span class="rank-badge ">21</span><span class="mini-name" title="虎翼丨胡元直">虎翼丨胡元直</span></div><div class="mini-meta"><span>势力 <b>4,408</b></span><span>坐标 <b>(657,938)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨刘子龙 虎翼 (669,946)"><div class="mini-top"><span class="rank-badge ">22</span><span class="mini-name" title="虎翼丨刘子龙">虎翼丨刘子龙</span></div><div class="mini-meta"><span>势力 <b>4,368</b></span><span>坐标 <b>(669,946)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨张元直 虎翼 (681,954)"><div class="mini-top"><span class="rank-badge ">29</span><span class="mini-name" title="虎翼丨张元直">虎翼丨张元直</span></div><div class="mini-meta"><span>势力 <b>3,768</b></span><span>坐标 <b>(681,954)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨胡伯言 虎翼 (693,962)"><div class="mini-top"><span class="rank-badge ">31</span><span class="mini-name" title="虎翼丨胡伯言">虎翼丨胡伯言</span></div><div class="mini-meta"><span>势力 <b>3,668</b></span><span>坐标 <b>(693,962)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨徐文远 虎翼 (705,970)"><div class="mini-top"><span class="rank-badge ">37</span><span class="mini-name" title="虎翼丨徐文远">虎翼丨徐文远</span></div><div class="mini-meta"><span>势力 <b>2,984</b></span><span>坐标 <b>(705,970)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="虎翼丨孙元直 虎翼 (717,978)"><div class="mini-top"><span class="rank-badge ">38</span><span class="mini-name" title="虎翼丨孙元直">虎翼丨孙元直</span></div><div class="mini-meta"><span>势力 <b>2,948</b></span><span>坐标 <b>(717,978)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article></div></article><article class="team-card" id="team-4" style="--team:#00b8a0"><div class="team-head"><span class="team-seal">天</span><div class="team-title"><h3>天行</h3><div class="team-metrics"><b>10</b> 人 · 总势力 <b>40,668</b> · 平均 <b>4,066</b> · 武勋 <b>9,600</b></div></div></div><div class="team-members"><article class="mini-card" data-search="示例主公 天行 (600,900)"><div class="mini-top"><span class="rank-badge rank-1">1</span><span class="mini-name" title="示例主公">示例主公</span></div><div class="mini-meta"><span>势力 <b>478</b></span><span>坐标 <b>(600,900)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨刘元直 天行 (612,908)"><div class="mini-top"><span class="rank-badge ">6</span><span class="mini-name" title="天行丨刘元直">天行丨刘元直</span></div><div class="mini-meta"><span>势力 <b>5,886</b></span><span>坐标 <b>(612,908)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨周公台 天行 (624,916)"><div class="mini-top"><span class="rank-badge ">10</span><span class="mini-name" title="天行丨周公台">天行丨周公台</span></div><div class="mini-meta"><span>势力 <b>5,506</b></span><span>坐标 <b>(624,916)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨周妙才 天行 (636,924)"><div class="mini-top"><span class="rank-badge ">13</span><span class="mini-name" title="天行丨周妙才">天行丨周妙才</span></div><div class="mini-meta"><span>势力 <b>5,094</b></span><span>坐标 <b>(636,924)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨周子孝 天行 (648,932)"><div class="mini-top"><span class="rank-badge ">17</span><span class="mini-name" title="天行丨周子孝">天行丨周子孝</span></div><div class="mini-meta"><span>势力 <b>4,718</b></span><span>坐标 <b>(648,932)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨黄伯言 天行 (660,940)"><div class="mini-top"><span class="rank-badge ">20</span><span class="mini-name" title="天行丨黄伯言">天行丨黄伯言</span></div><div class="mini-meta"><span>势力 <b>4,498</b></span><span>坐标 <b>(660,940)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨朱孔明 天行 (672,948)"><div class="mini-top"><span class="rank-badge ">25</span><span class="mini-name" title="天行丨朱孔明">天行丨朱孔明</span></div><div class="mini-meta"><span>势力 <b>4,294</b></span><span>坐标 <b>(672,948)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨马公绩 天行 (684,956)"><div class="mini-top"><span class="rank-badge ">28</span><span class="mini-name" title="天行丨马公绩">天行丨马公绩</span></div><div class="mini-meta"><span>势力 <b>3,862</b></span><span>坐标 <b>(684,956)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨徐文远 天行 (696,964)"><div class="mini-top"><span class="rank-badge ">33</span><span class="mini-name" title="天行丨徐文远">天行丨徐文远</span></div><div class="mini-meta"><span>势力 <b>3,450</b></span><span>坐标 <b>(696,964)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="天行丨黄子龙 天行 (708,972)"><div class="mini-top"><span class="rank-badge ">39</span><span class="mini-name" title="天行丨黄子龙">天行丨黄子龙</span></div><div class="mini-meta"><span>势力 <b>2,882</b></span><span>坐标 <b>(708,972)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article></div></article><article class="team-card" id="team-5" style="--team:#5b8def"><div class="team-head"><span class="team-seal">未</span><div class="team-title"><h3>未分团</h3><div class="team-metrics"><b>8</b> 人 · 总势力 <b>19,256</b> · 平均 <b>2,407</b> · 武勋 <b>0</b></div></div></div><div class="team-members"><article class="mini-card" data-search="王元直 未分团 (720,980)"><div class="mini-top"><span class="rank-badge ">40</span><span class="mini-name" title="王元直">王元直</span></div><div class="mini-meta"><span>势力 <b>2,822</b></span><span>坐标 <b>(720,980)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="张奉孝 未分团 (726,984)"><div class="mini-top"><span class="rank-badge ">42</span><span class="mini-name" title="张奉孝">张奉孝</span></div><div class="mini-meta"><span>势力 <b>2,598</b></span><span>坐标 <b>(726,984)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="陈云长 未分团 (723,982)"><div class="mini-top"><span class="rank-badge ">43</span><span class="mini-name" title="陈云长">陈云长</span></div><div class="mini-meta"><span>势力 <b>2,536</b></span><span>坐标 <b>(723,982)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="王子敬 未分团 (729,986)"><div class="mini-top"><span class="rank-badge ">44</span><span class="mini-name" title="王子敬">王子敬</span></div><div class="mini-meta"><span>势力 <b>2,512</b></span><span>坐标 <b>(729,986)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="张孟德 未分团 (735,990)"><div class="mini-top"><span class="rank-badge ">45</span><span class="mini-name" title="张孟德">张孟德</span></div><div class="mini-meta"><span>势力 <b>2,372</b></span><span>坐标 <b>(735,990)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="孙翼德 未分团 (738,992)"><div class="mini-top"><span class="rank-badge ">46</span><span class="mini-name" title="孙翼德">孙翼德</span></div><div class="mini-meta"><span>势力 <b>2,198</b></span><span>坐标 <b>(738,992)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="刘公台 未分团 (732,988)"><div class="mini-top"><span class="rank-badge ">47</span><span class="mini-name" title="刘公台">刘公台</span></div><div class="mini-meta"><span>势力 <b>2,190</b></span><span>坐标 <b>(732,988)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article><article class="mini-card" data-search="周子龙 未分团 (741,994)"><div class="mini-top"><span class="rank-badge ">48</span><span class="mini-name" title="周子龙">周子龙</span></div><div class="mini-meta"><span>势力 <b>2,028</b></span><span>坐标 <b>(741,994)</b></span></div><div class="mini-stats"><span>周贡献 3,000</span><span>总贡献 60,000</span><span>翻地 0</span></div></article></div></article></div><p class="empty-state" id="teamEmpty" hidden>没有找到匹配成员，换个关键词试试。</p><p class="panel-foot">分团顺序与团队汇总一致；未分团成员也会单独成卡。</p></div></div></section><section class="tab-panel" id="panel-sheet-1" data-panel="sheet-1"><div class="panel raw-panel"><div class="panel-head"><div><div class="kicker">DATA · 团队汇总</div><h2 class="panel-title">团队汇总</h2><p class="panel-sub">按成员名/游戏内团名自动归类；可在工具内调整</p></div></div><div class="panel-body"><div class="table-tools"><label class="search-field"><span class="search-glyph"><svg class="search-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.5 15.5 21 21"/></svg></span><input class="table-search" type="search" autocomplete="off" placeholder="筛选当前表格…" aria-label="筛选当前表格"></label><span class="table-count">共 5 条</span></div><div class="table-wrap"><table class="data-table raw-table" style="min-width:682px"><colgroup><col style="width:124px"><col style="width:82px"><col style="width:104px"><col style="width:124px"><col style="width:124px"><col style="width:124px"></colgroup><thead><tr><th scope="col" class="">团名</th><th scope="col" class="num">人数</th><th scope="col" class="num">总势力值</th><th scope="col" class="num">平均势力</th><th scope="col" class="num">武勋</th><th scope="col" class="num">最高势力</th></tr></thead><tbody><tr data-row="1"><td class="">地载</td><td class="num">10</td><td class="num">45712</td><td class="num">4571.2</td><td class="num">0</td><td class="num">6092</td></tr><tr data-row="1"><td class="">云垂</td><td class="num">10</td><td class="num">45380</td><td class="num">4538</td><td class="num">0</td><td class="num">6266</td></tr><tr data-row="1"><td class="">虎翼</td><td class="num">10</td><td class="num">43884</td><td class="num">4388.4</td><td class="num">0</td><td class="num">5844</td></tr><tr data-row="1"><td class="">天行</td><td class="num">10</td><td class="num">40668</td><td class="num">4066.8</td><td class="num">9600</td><td class="num">5886</td></tr><tr data-row="1"><td class="">未分团</td><td class="num">8</td><td class="num">19256</td><td class="num">2407</td><td class="num">0</td><td class="num">2822</td></tr><tr class="empty-row table-empty" hidden><td colspan="6">没有匹配记录，换个关键词试试。</td></tr></tbody></table></div><p class="panel-foot">本页为数据卷宗，支持接收人直接在当前文件内搜索。</p></div></div></section></main>
+<footer class="footer"><div class="wrap footer-inner"><span class="footer-brand">率土盟档 · 同盟星图</span><span>数据范围：成员与分团 · 互动单页 · 生成于 2026-12-24 20:52:40</span><span>在线分享版 · 页面托管于 GitHub Pages；任何拿到链接的人都能查看。</span></div></footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var $ = function (selector, scope) {
+    return (scope || document).querySelector(selector);
+  };
+  var $$ = function (selector, scope) {
+    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
+  };
+  var norm = function (value) {
+    return String(value || "").toLocaleLowerCase();
+  };
+  function setClass(element, name, active) {
+    if (!element) {
+      return;
+    }
+    if (active) {
+      element.classList.add(name);
+    } else {
+      element.classList.remove(name);
+    }
+  }
+
+  /* 卷目：所有卷页始终展开，上方索引只负责跳转和标记当前卷，不切页、不重排大表 */
+  var tabButtons = $$(".tab-btn");
+  var initialTab = tabButtons.length ? tabButtons[0].getAttribute("data-tab") : null;
+  function setActiveTab(name) {
+    tabButtons.forEach(function (button) {
+      var active = button.getAttribute("data-tab") === name;
+      setClass(button, "is-active", active);
+      if (active) {
+        button.setAttribute("aria-current", "location");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+  }
+  tabButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setActiveTab(button.getAttribute("data-tab"));
+    });
+  });
+
+  /* member filter, chips, quick search ----------------------------------- */
+  var memberSearch = $("#memberSearch");
+  var memberRows = $$("#memberTable tbody tr[data-member]");
+  var memberCount = $("#memberCount");
+  var memberEmpty = $("#memberEmpty");
+  var teamChips = $$(".team-chip");
+  var activeTeam = "ALL";
+
+  function applyMemberFilter() {
+    var query = norm(memberSearch ? memberSearch.value.trim() : "");
+    var shown = 0;
+    memberRows.forEach(function (row) {
+      var teamOk = activeTeam === "ALL" || row.getAttribute("data-team") === activeTeam;
+      var searchOk = !query || norm(row.textContent).indexOf(query) >= 0;
+      var visible = teamOk && searchOk;
+      row.hidden = !visible;
+      if (visible) {
+        shown += 1;
+      }
+    });
+    if (memberCount) {
+      memberCount.textContent = "显示 " + shown + " / 共 " + memberRows.length + " 人";
+    }
+    if (memberEmpty) {
+      memberEmpty.hidden = shown !== 0;
+    }
+    teamChips.forEach(function (chip) {
+      setClass(chip, "is-active", chip.getAttribute("data-team") === activeTeam);
+    });
+  }
+  if (memberSearch) {
+    memberSearch.addEventListener("input", applyMemberFilter);
+  }
+  teamChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      activeTeam = chip.getAttribute("data-team") || "ALL";
+      applyMemberFilter();
+    });
+  });
+  applyMemberFilter();
+
+  var quickForm = $("#quickSearchForm");
+  var quickInput = $("#quickSearch");
+  if (quickForm && quickInput && memberSearch) {
+    quickForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      memberSearch.value = quickInput.value.trim();
+      activeTeam = "ALL";
+      applyMemberFilter();
+      setActiveTab("members");
+      var memberPanel = $("#panel-members");
+      if (memberPanel) {
+        memberPanel.scrollIntoView();
+      }
+      memberSearch.focus();
+    });
+  }
+
+  /* team tab search ------------------------------------------------------ */
+  var teamSearch = $("#teamSearch");
+  var teamCards = $$(".mini-card");
+  var teamSections = $$(".team-card");
+  var teamCount = $("#teamCount");
+  var teamEmpty = $("#teamEmpty");
+  function applyTeamFilter() {
+    var query = norm(teamSearch ? teamSearch.value.trim() : "");
+    var shown = 0;
+    teamCards.forEach(function (card) {
+      var searchable = card.getAttribute("data-search") || card.textContent;
+      var visible = !query || norm(searchable).indexOf(query) >= 0;
+      card.hidden = !visible;
+      if (visible) {
+        shown += 1;
+      }
+    });
+    teamSections.forEach(function (section) {
+      var visible = $$(".mini-card", section).some(function (card) {
+        return !card.hasAttribute("hidden");
+      });
+      section.hidden = !visible;
+    });
+    if (teamCount) {
+      teamCount.textContent = "显示 " + shown + " / 共 " + teamCards.length + " 人";
+    }
+    if (teamEmpty) {
+      teamEmpty.hidden = shown !== 0;
+    }
+  }
+  if (teamSearch) {
+    teamSearch.addEventListener("input", applyTeamFilter);
+  }
+  applyTeamFilter();
+
+  /* generic raw tables --------------------------------------------------- */
+  $$(".raw-panel").forEach(function (panel) {
+    var search = $(".table-search", panel);
+    if (!search) {
+      return;
+    }
+    var rows = $$("tbody tr[data-row]", panel);
+    var count = $(".table-count", panel);
+    var empty = $(".table-empty", panel);
+    function apply() {
+      var query = norm(search.value.trim());
+      var shown = 0;
+      rows.forEach(function (row) {
+        var visible = !query || norm(row.textContent).indexOf(query) >= 0;
+        row.hidden = !visible;
+        if (visible) {
+          shown += 1;
+        }
+      });
+      if (count) {
+        count.textContent = "显示 " + shown + " / 共 " + rows.length + " 条";
+      }
+      if (empty) {
+        empty.hidden = shown !== 0;
+      }
+    }
+    search.addEventListener("input", apply);
+    apply();
+  });
+
+  /* sortable member table ------------------------------------------------ */
+  var memberTable = $("#memberTable");
+  if (memberTable) {
+    var sortHeaders = $$("th.th-sortable", memberTable);
+    var sortState = { column: -1, direction: 0 };
+    function cellValue(row, column) {
+      var cell = row.children[column];
+      return cell ? String(cell.textContent || "").trim() : "";
+    }
+    sortHeaders.forEach(function (header) {
+      header.addEventListener("click", function () {
+        var column = Number(header.getAttribute("data-col"));
+        var nextDirection = (sortState.column === column && sortState.direction === 1) ? -1 : 1;
+        sortState = { column: column, direction: nextDirection };
+        sortHeaders.forEach(function (item) {
+          item.classList.remove("is-sorted-asc");
+          item.classList.remove("is-sorted-desc");
+          item.setAttribute("aria-sort", "none");
+        });
+        setClass(header, "is-sorted-asc", nextDirection === 1);
+        setClass(header, "is-sorted-desc", nextDirection !== 1);
+        header.setAttribute("aria-sort", nextDirection === 1 ? "ascending" : "descending");
+        var numeric = header.getAttribute("data-type") === "num";
+        var tbody = $("tbody", memberTable);
+        var rows = $$("tr[data-member]", tbody);
+        rows.sort(function (left, right) {
+          var leftValue = cellValue(left, column);
+          var rightValue = cellValue(right, column);
+          var leftEmpty = leftValue === "";
+          var rightEmpty = rightValue === "";
+          if (leftEmpty !== rightEmpty) {
+            return leftEmpty ? 1 : -1;
+          }
+          var compared = 0;
+          if (numeric) {
+            compared = (parseFloat(leftValue) || 0) - (parseFloat(rightValue) || 0);
+          } else {
+            compared = leftValue.localeCompare(rightValue, "zh-CN");
+          }
+          return compared * nextDirection;
+        });
+        rows.forEach(function (row) {
+          tbody.appendChild(row);
+        });
+        if (memberEmpty) {
+          tbody.appendChild(memberEmpty);
+        }
+        applyMemberFilter();
+      });
+    });
+  }
+
+  /* back to top ---------------------------------------------------------- */
+  var toTop = $("#toTop");
+  if (toTop) {
+    window.addEventListener("scroll", function () {
+      setClass(toTop, "show", (window.pageYOffset || document.documentElement.scrollTop || 0) > 520);
+    }, false);
+    toTop.addEventListener("click", function () {
+      window.scrollTo(0, 0);
+    });
+  }
+
+  /* 只有脚本全部初始化成功后才启用搜索等互动能力；失败时保留 no-js 全展开兜底。 */
+  root.classList.remove("no-js");
+  root.classList.add("js");
+  if (initialTab) {
+    setActiveTab(initialTab);
+  }
+})();
+</script>
+</body>
+</html>
