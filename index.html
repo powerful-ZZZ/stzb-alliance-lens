@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>率土盟档 · 同盟星图报告站</title>
+<style>
+:root{--ink:#071b33;--blue:#0b63ff;--cyan:#00c8ff;--pale:#eef5fd;--line:#c9ddef;--muted:#526b85;--amber:#ffb000}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--pale);color:var(--ink);font-family:"Bahnschrift","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(118deg,transparent 0 68%,rgba(11,99,255,.08) 68% 100%),linear-gradient(180deg,rgba(255,255,255,.7),transparent 34%)}
+.wrap{width:min(100% - 28px,1120px);margin:0 auto;position:relative;z-index:1}
+.top{height:4px;background:var(--amber)}header{padding:54px 0 26px;border-bottom:1px solid var(--line)}
+.kicker{font-family:Consolas,monospace;font-size:12px;letter-spacing:.14em;color:var(--blue);margin:0 0 12px}
+h1{margin:0;font-size:clamp(34px,6vw,64px);line-height:1.03;letter-spacing:-.03em}
+.sub{color:#0b55c9;font-size:16px;margin:12px 0 0}
+.rule{width:64px;height:5px;background:var(--amber);margin-top:22px}
+main{padding:28px 0 44px;display:grid;gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-top:2px solid var(--blue);border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(23,82,150,.08);position:relative}
+.panel:after{content:"";position:absolute;right:-1px;top:-1px;width:22px;height:22px;background:var(--pale);clip-path:polygon(100% 0,0 0,100% 100%)}
+.panel h2{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}.muted{color:var(--muted);font-size:13px;line-height:1.75}
+#reports{display:grid;gap:10px;margin-top:14px}
+.report{display:flex;gap:12px;justify-content:space-between;align-items:center;border:1px solid var(--line);background:#f9fcff;border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.report:hover{border-color:var(--blue);background:#f2f8ff}.report b{font-size:15px}.report small{display:block;color:var(--muted);margin-top:3px;font-size:12px}.go{color:var(--blue);font-family:Consolas,monospace;font-size:12px;white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}.foot{color:var(--muted);font-size:12px;font-family:Consolas,monospace;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="top"></div>
+<div class="wrap">
+<header>
+  <p class="kicker">STZB // ALLIANCE ATLAS // REPORT STATION</p>
+  <h1>同盟星图<span style="color:var(--blue);">报告站</span></h1>
+  <p class="sub">率土盟档 · 在线报告归档</p>
+  <div class="rule"></div>
+</header>
+<main>
+  <section class="panel">
+    <h2>最新报告</h2>
+    <p class="muted">由 StzbAllianceLens 导出的蓝白工业终端风同盟报告。打开链接后可直接搜索、筛选和排序。</p>
+    <div id="reports"><div class="empty">正在读取报告目录…</div></div>
+  </section>
+  <section class="panel">
+    <h2>说明</h2>
+    <p class="muted">这是一个公开的静态报告站。报告由软件按需上传；没有报告时需要先在软件里选择“在线链接（GitHub Pages）”发布。请不要在报告中放入不愿公开的信息。</p>
+    <p class="foot">LOCAL TOOL // GITHUB PAGES // NO ACCOUNT DATA STORED</p>
+  </section>
+</main>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("reports");
+  function render(list){
+    box.innerHTML="";
+    if(!list.length){var d=document.createElement("div");d.className="empty";d.textContent="还没有发布报告。";box.appendChild(d);return;}
+    list.forEach(function(item){
+      var a=document.createElement("a");a.className="report";a.href="reports/"+encodeURIComponent(item.file);
+      var left=document.createElement("span");var b=document.createElement("b");b.textContent=item.title||"同盟星图报告";var s=document.createElement("small");s.textContent=(item.scope||"")+" · "+(item.generated_at||"");left.appendChild(b);left.appendChild(s);
+      var right=document.createElement("span");right.className="go";right.textContent="OPEN →";
+      a.appendChild(left);a.appendChild(right);box.appendChild(a);
+    });
+  }
+  fetch("reports/index.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():[];}).then(function(d){render(Array.isArray(d)?d:[]);}).catch(function(){render([]);});
+})();
+</script>
+</body>
+</html>
